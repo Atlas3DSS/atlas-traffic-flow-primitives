@@ -1,0 +1,114 @@
+{
+  "elapsed_s": 0.98,
+  "experiment_id": "PVFT-TRAFFIC-REMAKE-V2-01",
+  "primitives": {
+    "T1_V2": {
+      "kill_gate": ">=96% of best fixed throughput AND >=60% p99 cut vs static util & fixed_8 across shifting rho_c",
+      "p99_reduction_vs_fixed_8": 0.694,
+      "p99_reduction_vs_static_util": 0.58,
+      "policies": {
+        "fixed_4": {
+          "backpressure_events": 0,
+          "jam_fraction": 0.5,
+          "mean_throughput": 56.484,
+          "p50_latency": 20.521,
+          "p99_latency": 22.004
+        },
+        "fixed_8": {
+          "backpressure_events": 0,
+          "jam_fraction": 0.75,
+          "mean_throughput": 53.553,
+          "p50_latency": 113.965,
+          "p99_latency": 122.196
+        },
+        "static_util_70pct": {
+          "backpressure_events": 0,
+          "jam_fraction": 0.75,
+          "mean_throughput": 56.878,
+          "p50_latency": 83.008,
+          "p99_latency": 89.004
+        },
+        "t1_v2_lwr_deadband": {
+          "backpressure_events": 40,
+          "jam_fraction": 0.0771,
+          "mean_throughput": 74.607,
+          "p50_latency": 14.003,
+          "p99_latency": 37.386
+        }
+      },
+      "primitive": "T1_V2_LWR_SONAR_WITH_CREST_DEADBAND",
+      "throughput_ratio_vs_best_fixed": 1.3117,
+      "verdict": "FALSIFIED"
+    },
+    "T2_V2": {
+      "best_baseline": "fixed_half_m80_then_m81",
+      "delta_solve_pp_vs_best_baseline": 29.5,
+      "fewer_mean_steps_vs_best_baseline": true,
+      "kill_gate": "Beat best baseline (Always-M80/M81/Fixed-Splits) by >= +5.0 pp overall solve rate AND strictly fewer mean steps",
+      "policies": {
+        "always_m80": {
+          "good_well_solve_rate": 1.0,
+          "mean_steps": 7.263,
+          "overall_solve_rate": 0.5,
+          "unstable_well_solve_rate": 0.0
+        },
+        "always_m81": {
+          "good_well_solve_rate": 0.62,
+          "mean_steps": 6.43,
+          "overall_solve_rate": 0.6525,
+          "unstable_well_solve_rate": 0.685
+        },
+        "fixed_alt_m81_m80": {
+          "good_well_solve_rate": 0.435,
+          "mean_steps": 7.657,
+          "overall_solve_rate": 0.4375,
+          "unstable_well_solve_rate": 0.44
+        },
+        "fixed_half_m80_then_m81": {
+          "good_well_solve_rate": 0.885,
+          "mean_steps": 7.04,
+          "overall_solve_rate": 0.6625,
+          "unstable_well_solve_rate": 0.44
+        },
+        "t2_v2_gain_switch": {
+          "good_well_solve_rate": 1.0,
+          "mean_steps": 5.548,
+          "overall_solve_rate": 0.9575,
+          "unstable_well_solve_rate": 0.915
+        }
+      },
+      "primitive": "T2_V2_STRING_GAIN_WELL_SWITCH",
+      "verdict": "SURVIVED"
+    },
+    "T3_V2": {
+      "decode_m81": {
+        "allpairs_oN2_pass16": 0.8833,
+        "allpairs_oN2_unique_modes": 10.2,
+        "allpairs_ops": 116343,
+        "iid_pass16": 0.4033,
+        "iid_unique_modes": 5.46,
+        "vl_hash_ops": 13455,
+        "vl_o1_hash_pass16": 0.8833,
+        "vl_o1_hash_unique_modes": 10.2,
+        "vl_vs_allpairs_ops_speedup": 8.65,
+        "window_k3_pass16": 0.7733,
+        "window_k3_unique_modes": 8.817
+      },
+      "decode_vl_verdict": "SURVIVED",
+      "kill_gate": "Decode/M81: >=99% of O(N^2) unique modes & pass@16 at >=5x fewer ops; Prefill: confirm diversity hash < Hub targeting",
+      "prefill_669_batch12": {
+        "hub_top12_free_kills": 25,
+        "layer_hash_diversity_free_kills": 12
+      },
+      "prefill_no_confirmed": true,
+      "primitive": "T3_V2_VL_O1_HASH_3SURFACE"
+    }
+  },
+  "schema_version": "pvft-traffic-remake-v2-report/v1",
+  "scorecard": {
+    "T1_V2_LWR_SONAR_WITH_CREST_DEADBAND": "FALSIFIED",
+    "T2_V2_STRING_GAIN_WELL_SWITCH": "SURVIVED",
+    "T3_V2_PREFILL_DIVERSITY_REJECTED": "CONFIRMED_NO_PREFILL",
+    "T3_V2_VL_O1_HASH_DECODE_M81": "SURVIVED"
+  }
+}

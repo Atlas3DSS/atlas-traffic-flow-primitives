@@ -19,3 +19,11 @@ Pre-registered, M28-honest falsification gauntlet (`PVFT-TRAFFIC-FLOW-PRIMITIVES
 python3 -B -m unittest discover -s tests -p 'test_*.py' -v
 sha256sum -c SHA256SUMS.txt
 ```
+
+## 3. Targeted V2 Remakes (`PVFT-TRAFFIC-REMAKE-V2-01`: **2 SURVIVED · 1 FALSIFIED · 1 NO-PREFILL CONFIRMED**)
+
+| ID | Remake | Measured Result | Verdict |
+|---|---|---|---|
+| **T2-V2** | **Local String-Stability Gain Switch** ($\hat{g} < 0.95 \to \text{M80}$, $\hat{g} \ge 0.95 \to \text{M81}$) | **`95.75%` solve rate** (`100%` good well, `91.5%` unstable well) in **`5.55` mean steps** vs best baseline `fixed_half` (`66.25%`, `7.04` steps -> **`+29.5 pp` & `-21.2%` fewer steps**). | **SURVIVED** |
+| **T3-V2** | **$O(1)$ VL / N-Gram Hash Headway** (`Decode / M81` vs `Prefill`) | **Decode/M81:** **`10.20` modes & `88.33% pass@16` (`100.0%` parity with $O(N^2)$ all-pairs)** at **`8.65×` fewer ops** (`13,455` vs `116,343`). **Prefill:** confirmed **OFF** (`Hub Top-12 = 25` vs `layer hash diversity = 12`). | **SURVIVED (`Decode/VL`) / NO-PREFILL** |
+| **T1-V2** | **LWR Crest-Deadband Sonar (`-1` backoff)** | Crushed throughput **`+31.2%` (`74.61` vs `56.88`)**, p50 (`14.0` vs `83.0`), jams (`7.7%` vs `75%`), and p99 vs `fixed_8` (`-69.4%`), but linear `-1` step-down during abrupt `8 -> 3` drops left p99 cut vs `static_util` at `-58.0%` (`2.0 pp` short of `-60%` gate). Parked in Brine Pool pending AIMD multiplicative backoff (`rho //= 2`). | **FALSIFIED (Brine Pool)** |
