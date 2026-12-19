@@ -1,0 +1,182 @@
+{
+  "elapsed_s": 0.99,
+  "experiment_id": "PVFT-TRAFFIC-FLOW-PRIMITIVES-01",
+  "primitives": {
+    "T1": {
+      "best_fixed_throughput_policy": "static_util_70pct",
+      "kill_gate": ">=95% of best fixed throughput AND >=30% p99 latency cut vs both best-throughput fixed & static util cap under shifting rho_c",
+      "p99_reduction_vs_best_fixed": 0.757,
+      "p99_reduction_vs_static_util": 0.757,
+      "policies": {
+        "fixed_2": {
+          "backpressure_events": 0,
+          "jam_fraction": 0.0,
+          "mean_throughput": 37.528,
+          "p50_latency": 12.178,
+          "p99_latency": 13.058
+        },
+        "fixed_4": {
+          "backpressure_events": 0,
+          "jam_fraction": 0.5,
+          "mean_throughput": 56.484,
+          "p50_latency": 20.521,
+          "p99_latency": 22.004
+        },
+        "fixed_8": {
+          "backpressure_events": 0,
+          "jam_fraction": 0.75,
+          "mean_throughput": 53.553,
+          "p50_latency": 113.965,
+          "p99_latency": 122.196
+        },
+        "static_util_70pct": {
+          "backpressure_events": 0,
+          "jam_fraction": 0.75,
+          "mean_throughput": 56.878,
+          "p50_latency": 83.008,
+          "p99_latency": 89.004
+        },
+        "t1_lwr_mirror": {
+          "backpressure_events": 101,
+          "jam_fraction": 0.1042,
+          "mean_throughput": 51.917,
+          "p50_latency": 12.684,
+          "p99_latency": 21.626
+        }
+      },
+      "primitive": "T1_LWR_SHOCKWAVE_REARVIEW_MIRROR",
+      "t1_throughput_ratio_vs_best_fixed": 0.9128,
+      "verdict": "FALSIFIED"
+    },
+    "T2": {
+      "beats_global_clamp_tracking": false,
+      "kill_gate": "1-in-12 Stern damper cuts accordion variance >= 50% vs undamped AND beats global all-12 clamping on step-tracking MAE",
+      "phantom_wave_ring": {
+        "global_clamp_all12": {
+          "accordion_variance": 0.00014,
+          "max_amplitude": 0.0492
+        },
+        "t2_stern_1in12": {
+          "accordion_variance": 5.175457,
+          "max_amplitude": 5.0
+        },
+        "undamped": {
+          "accordion_variance": 6.098621,
+          "max_amplitude": 5.0
+        }
+      },
+      "primitive": "T2_STERN_1IN12_STRING_DAMPER",
+      "step_tracking": {
+        "global_clamp_all12": {
+          "step_tracking_mae": 0.86992
+        },
+        "t2_stern_1in12": {
+          "step_tracking_mae": 2.31385
+        },
+        "undamped": {
+          "step_tracking_mae": 2.37301
+        }
+      },
+      "variance_reduction_vs_undamped": 0.1514,
+      "verdict": "FALSIFIED"
+    },
+    "T3": {
+      "T3A_multimodal_m81": {
+        "allpairs_comparisons": 116343,
+        "allpairs_oN2_pass_at_16": 0.8833,
+        "allpairs_oN2_unique_modes": 10.2,
+        "daganzo_comparisons": 27696,
+        "daganzo_gain_vs_iid": 0.6148,
+        "daganzo_oN_pass_at_16": 0.7733,
+        "daganzo_oN_unique_modes": 8.817,
+        "daganzo_ratio_vs_allpairs": 0.8644,
+        "iid_pass_at_16": 0.4033,
+        "iid_unique_modes": 5.46
+      },
+      "T3B_real_669_hypergraph_batch12": {
+        "allpairs_comparisons": 2662,
+        "allpairs_oN2_free_kills": 23,
+        "daganzo_comparisons": 877,
+        "daganzo_gain_vs_iid": 0.8242,
+        "daganzo_oN_free_kills": 22,
+        "daganzo_ratio_vs_allpairs": 0.9565,
+        "iid_mean_free_kills": 12.06,
+        "static_hub_top12_free_kills": 25
+      },
+      "kill_gate": "Beat i.i.d. by >= +15% on BOTH T3A multimodal coverage & T3B real-hypergraph batch free kills while staying >= 90% of O(N^2) all-pairs at O(N) comparisons",
+      "primitive": "T3_DAGANZO_HEADWAY_ANTI_BUNCHING",
+      "verdict": "FALSIFIED"
+    },
+    "T4": {
+      "T4A_wardrop_30_networks": {
+        "fn": 0,
+        "fp": 0,
+        "fpr": 0.0,
+        "recall": 1.0,
+        "tn": 15,
+        "tp": 15
+      },
+      "T4B_real_atlas_lanes": {
+        "correct": 5,
+        "details": [
+          {
+            "ground_truth_braess_trap": true,
+            "lane": "Late_12_GDN_on_Qwen35_4B_PackedK16_NLL (att-dca49af5)",
+            "lolo_flagged_braess": true,
+            "lower_is_better": true,
+            "match": true,
+            "with_lane_val": 0.3875,
+            "without_lane_val": 0.3848
+          },
+          {
+            "ground_truth_braess_trap": true,
+            "lane": "Mid_16_Layers_HotSwap_DMA_on_Multilingual_BPB (att-aa530324)",
+            "lolo_flagged_braess": true,
+            "lower_is_better": true,
+            "match": true,
+            "with_lane_val": 1.24,
+            "without_lane_val": 1.2206
+          },
+          {
+            "ground_truth_braess_trap": true,
+            "lane": "Cold_Tile128_k1_Neuron_Column_on_Qwen35_4B_BPB (att-cbf56a20)",
+            "lolo_flagged_braess": true,
+            "lower_is_better": true,
+            "match": true,
+            "with_lane_val": 1.2069,
+            "without_lane_val": 1.206
+          },
+          {
+            "ground_truth_braess_trap": false,
+            "lane": "EARLY_12_GDN_Recurrent_State_on_PackedK16_Acc (att-dca49af5)",
+            "lolo_flagged_braess": false,
+            "lower_is_better": false,
+            "match": true,
+            "with_lane_val": 1.0,
+            "without_lane_val": 0.125
+          },
+          {
+            "ground_truth_braess_trap": false,
+            "lane": "DFlash2_Speculative_Drafter_on_Inkling2_Sm70_TokS (att-f1a39f7e)",
+            "lolo_flagged_braess": false,
+            "lower_is_better": false,
+            "match": true,
+            "with_lane_val": 119.95,
+            "without_lane_val": 85.17
+          }
+        ],
+        "total": 5
+      },
+      "kill_gate": "100% Braess recall & 0% false closures across 30 Wardrop networks AND 5/5 exact classification on real attested Atlas lanes",
+      "primitive": "T4_BRAESS_LOLO_LANE_CLOSURE_GATE",
+      "verdict": "SURVIVED"
+    }
+  },
+  "schema_version": "pvft-traffic-flow-primitives-report/v1",
+  "scorecard": {
+    "T1_LWR_SHOCKWAVE_REARVIEW_MIRROR": "FALSIFIED",
+    "T2_STERN_1IN12_STRING_DAMPER": "FALSIFIED",
+    "T3_DAGANZO_HEADWAY_ANTI_BUNCHING": "FALSIFIED",
+    "T4_BRAESS_LOLO_LANE_CLOSURE_GATE": "SURVIVED"
+  }
+}

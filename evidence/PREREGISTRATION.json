@@ -1,0 +1,26 @@
+{
+  "created_utc": "2026-12-19T23:43:01Z",
+  "experiment_id": "PVFT-TRAFFIC-FLOW-PRIMITIVES-01",
+  "primitives_tested": [
+    "T1_LWR_SHOCKWAVE_REARVIEW_MIRROR",
+    "T2_STERN_1IN12_STRING_DAMPER",
+    "T3_DAGANZO_HEADWAY_ANTI_BUNCHING",
+    "T4_BRAESS_LOLO_LANE_CLOSURE_GATE"
+  ],
+  "schema_version": "pvft-traffic-flow-primitives-prereg/v1",
+  "seed": 20261219,
+  "source_pins": {
+    "CHEMISTRY_NOGOOD_BANK_20261218.json": "527ec4f237655d9d447ea7b757eaf0e2656dced06fac7cdd9a58d3b9b1379072",
+    "atlas-3dp-lychee-fatmiddle-r1-20261217/matrix_2x2_4bit.json": "8602e5177595aef52f0c40476cb239fa619ed83125211d8702e27fea8042ac0d",
+    "atlas-3dp-lychee-fatmiddle-r2-precessed-20261217/matrix_2x2_4bit.json": "bb78969dee7293471fd78d2f648e39906cefcc4498f6d88bcb88dffb056e6d5c",
+    "brine_pool_exp3_unblinded_nogoods_20261215.json": "5afe539d8477d23587a5b923679155e8bf7e38d63fdce34f1362306456ecdafb",
+    "brine_pool_lfg_killed_nogoods_20261215.json": "2d66dcd899a61352f8dc9fe58035770e071a556c5567deca50fec9e8047fdafa",
+    "brine_pool_sealed_vault_nogoods_20261216.json": "cd1c97acbd05498fab863a1e4dfa460d17a4d0e080fc599d3717ababbdd86a86",
+    "exp456_lowbit_nogoods_only_20261218.json": "1fdbf25322891b5fe13b261d84c426462b8d3693f04a8cbba1a097fafdb3be24",
+    "exp7_lowbit_nogoods_only_20261218.json": "e6e1d8735edbbad30f5b83a436bf3259963c4084c6bc4e34ee27a3975a19561d",
+    "exp9-seama-v2-kappa-knee-law-20261219/matrix_2x2_4bit.json": "4bdf0071b7cf78d287e57ce726c8f3da1f2807d004168b0218fe519fabf30b51",
+    "exp9-seamb-m80-ratchet-vs-m81-ball-20261219/matrix_2x2_4bit.json": "8ccc366275045a1492eef22fe2230e7e8bee962c24aef15933044723165f2247",
+    "exp9-seamc-t0-preheat-and-poles-20261219/matrix_2x2_4bit.json": "e0f8f55b385d09e44c74702e7d60fc20bd688404c74c0568de168834211a0102",
+    "exp9-seamd-whitehole-1t-and-frontier-20261219/matrix_2x2_4bit.json": "de969dcb6613110ef01c540340640c4f028ef1e9385dc540177213c3c87b490c"
+  }
+}
