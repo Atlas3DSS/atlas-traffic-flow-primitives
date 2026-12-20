@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atlas-traffic-flow-primitives"
+version = "0.2.0"
+description = "Pre-registered falsification gauntlet for traffic-flow physics primitives applied to LLM serving, parallel search, and architecture ablations."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/Atlas3DSS/atlas-traffic-flow-primitives"
+
+[project.scripts]
+atlas-traffic-flow-v1 = "traffic_flow_primitives:main"
+atlas-traffic-flow-v2 = "traffic_remake_v2:main"
+
+[tool.setuptools]
+py-modules = ["traffic_flow_primitives", "traffic_remake_v2"]

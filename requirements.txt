@@ -1,0 +1,7 @@
+# Python >= 3.10 standard library only.
+# No third-party PyPI packages are required to run standalone simulations
+# (T1, T2, T4, T1-V2, T2-V2) or the unit test suite.
+#
+# Optional sibling dependency for full CLI regeneration of T3B / T3-V2
+# real 669-nogood hypergraph benchmarks:
+#   ../atlas-nogood-hypergraph/nogood_hypergraph_slip.py
