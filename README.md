@@ -2,22 +2,33 @@
 
 `SPDX-License-Identifier: LicenseRef-MITNC-1.0` · `certifies_zero_unknowns: false`
 
-## Executive Summary (Freakazoid)
+## Plain Overview
 
-- **Who:** Atlas 3D Support Solutions (`Atlas3DSS`), targeting LLM serving controllers, multi-stage retry chains, parallel rollout search (`M81`), and architecture ablation gates.
-- **What:** Pre-registered falsification suite (`PVFT-TRAFFIC-FLOW-PRIMITIVES-01`) and targeted V2 remakes (`PVFT-TRAFFIC-REMAKE-V2-01`) testing four traffic-flow physics primitives against fixed, static, and $O(N^2)$ baselines.
-  - **V1 (`1 SURVIVED · 3 FALSIFIED`):** Only **T4** (Braess Leave-One-Lane-Out gate) survived (`15/15` Wardrop traps caught, `0/15` FPR, `5/5` real attested Atlas GPU lanes). **T1** (memoryless LWR mirror), **T2** (Stern 1-in-12 damper), and **T3** (Daganzo window `k=3` headway) failed pre-registered kill gates with isolated failure shapes.
-  - **V2 (`2 SURVIVED · 1 FALSIFIED · 1 NO-PREFILL CONFIRMED`):** **T2-V2** (1-bit local string-stability gain switch) hit `95.75%` solve rate (`+29.5 pp`, `-21.2%` steps vs best baseline). **T3-V2** ($O(1)$ VL/N-gram hash headway) matched $O(N^2)$ all-pairs (`100.0%` parity) at `8.65×` fewer ops on Decode/M81 while confirming diversity hashing must stay OFF on hub-dominated Prefill (`12` vs `25` free kills). **T1-V2** (crest-deadband sonar with linear `-1` backoff) beat fixed throughput `+31.2%` but missed the `-60%` p99 gate against `static_util_70pct` (`-58.0%`) and is parked in the Brine Pool.
-- **Where:** Pure-Python CPU suite (`traffic_flow_primitives.py`, `traffic_remake_v2.py`, `tests/test_traffic_flow_primitives.py`) with sealed JSON evidence under `evidence/`.
-- **When:** Pre-registered and sealed December 19, 2026 (`seed = 20261219`, UTC `2026-12-19T23:43:01Z`).
-- **Why:** Separate transferable control laws from broken highway metaphors before wiring them into serving schedulers or search orchestrators.
-- **What-Not:**
-  - `certifies_zero_unknowns: false`. Passing a pre-registered gate bounds the tested failure mode only.
-  - Not a live GPU serving trace (`T1`, `T1-V2`, `T2`, `T2-V2`, `T3A`, and `T3-V2 Decode` are deterministic synthetic dynamical benchmarks).
-  - `T4` is a deterministic post-hoc ablation collar (`with_lane` vs `without_lane`), not a predictive heuristic.
-  - `T3-V2` $O(1)$ hash repulsion applies to Decode/M81 rollouts only; on hub-dominated Prefill probing it degrades free kills (`12` vs `25` for Static Hub Top-12).
+- **What breaks without it:** Copying highway traffic metaphors directly into LLM serving controllers, retry chains, or rollout search fails silently: memoryless LWR backpressure oscillates (`91.3%` throughput), single-stage highway dampers fail without physical no-passing conservation (`-15.1%` variance cut), sliding-window headway forgets earlier modes (`86.4%` of all-pairs), and applying diversity hashing to hub-dominated prefill cuts free kills (`12` vs `25`).
+- **What it does:** Ships the pre-registered falsification suite (`PVFT-TRAFFIC-FLOW-PRIMITIVES-01`, `seed = 20261219`, `2026-12-19T23:43:01Z`) and targeted V2 remakes (`PVFT-TRAFFIC-REMAKE-V2-01`) in pure Python 3 stdlib (`traffic_flow_primitives.py`, `traffic_remake_v2.py`) with sealed JSON evidence under `evidence/`:
+  - **V1 (`1 SURVIVED`, `3 FALSIFIED`):** Only **T4** (Braess Leave-One-Lane-Out gate) survived (`15/15` Wardrop traps caught, `0/15` FPR, `5/5` real attested Atlas GPU lanes). **T1** (memoryless LWR mirror), **T2** (Stern 1-in-12 damper), and **T3** (Daganzo window `k=3` headway) failed pre-registered kill gates with isolated failure shapes.
+  - **V2 (`2 SURVIVED`, `1 FALSIFIED`, `1 NO-PREFILL CONFIRMED`):** **T2-V2** (1-bit local string-stability gain switch) hit `95.75%` solve rate (`+29.5 pp`, `-21.2%` steps vs best baseline). **T3-V2** ($O(1)$ VL/N-gram hash headway) matched $O(N^2)$ all-pairs (`100.0%` parity) at `8.65x` fewer ops on Decode/M81 while confirming diversity hashing must stay OFF on hub-dominated Prefill (`12` vs `25` free kills). **T1-V2** (crest-deadband sonar with linear `-1` backoff) beat fixed throughput `+31.2%` but missed the `-60%` p99 gate against `static_util_70pct` (`-58.0%`) and is parked in the Brine Pool.
+- **How to use it:** Run `python3 -B -m unittest discover -s tests -p 'test_*.py' -v` (`6/6` tests, `< 0.2 s`) and `sha256sum -c SHA256SUMS.txt` (`11/11` verified files; `12` tracked total including `SHA256SUMS.txt`) offline with zero third-party packages.
 
-## Engineering Spec & Reproducibility (Vik)
+### Scope & What-Not Boundaries
+
+- `certifies_zero_unknowns: false`. Passing a pre-registered gate bounds the tested failure mode only.
+- Not a live GPU serving trace (`T1`, `T1-V2`, `T2`, `T2-V2`, `T3A`, and `T3-V2 Decode` are deterministic synthetic dynamical benchmarks).
+- `T4` is a deterministic post-hoc ablation collar (`with_lane` vs `without_lane`), not a predictive heuristic.
+- `T3-V2` $O(1)$ hash repulsion applies to Decode/M81 rollouts only; on hub-dominated Prefill probing it degrades free kills (`12` vs `25` for Static Hub Top-12).
+
+### Opt-In Integration Hooks
+
+All standalone code, tests, sealed evidence JSONs, and checksums run offline with zero vendor lock-in:
+
+- **Standalone local verification:** Run `python3 -B -m unittest discover -s tests -p 'test_*.py' -v` (`6/6` tests) and `sha256sum -c SHA256SUMS.txt` (`11` verified files).
+- **Optional native serving (`atlas-ingine`):** Users applying surviving ablation collars (`T4`), string-stability gain switching (`T2-V2`), or `O(1)` decode headway (`T3-V2`) alongside native local serving can inspect [`Atlas3DSS/atlas-ingine`](https://github.com/Atlas3DSS/atlas-ingine); standalone and optional.
+- **Optional verification and omni-modal tools (`omni`):** Users evaluating exact `O(1)` Verified-Ledger / n-gram hash state (`T3-V2`) or modular decision/authorization primitives can inspect [`Atlas3DSS/atlas-verified-ledger`](https://github.com/Atlas3DSS/atlas-verified-ledger), [`Atlas3DSS/atlas-decision-966`](https://github.com/Atlas3DSS/atlas-decision-966), and [`Atlas3DSS/atlas-omni-wallet`](https://github.com/Atlas3DSS/atlas-omni-wallet); opt-in with zero forced workflow.
+- **Sister Repositories:** [`Atlas3DSS/atlas-nogood-hypergraph`](https://github.com/Atlas3DSS/atlas-nogood-hypergraph) (`669`-nogood hypergraph corpus used by `T3B` / `T3-V2 Prefill`), [`Atlas3DSS/atlas-geomech-topo-primitives`](https://github.com/Atlas3DSS/atlas-geomech-topo-primitives), [`Atlas3DSS/atlas-stack-bench`](https://github.com/Atlas3DSS/atlas-stack-bench), and [`Atlas3DSS/unlv-masters-thesis`](https://github.com/Atlas3DSS/unlv-masters-thesis).
+
+---
+
+## Engineering Spec & Reproducibility
 
 ### Target System & Hardware
 
@@ -63,17 +74,17 @@ python3 traffic_flow_primitives.py --repo-root <corpus-repo-root> --mtd-runs-roo
 python3 traffic_remake_v2.py --repo-root <corpus-repo-root> --mtd-runs-root <mtd-runs-dir> --out-dir /tmp/v2_out --seed 20261219
 ```
 
-## Detailed Scorecards & Evidence Archive (Murp)
+## Detailed Scorecards & Evidence Archive
 
 <details>
-<summary><strong>1. V1 4-Primitive Scorecard — PVFT-TRAFFIC-FLOW-PRIMITIVES-01 (1 SURVIVED · 3 FALSIFIED)</strong></summary>
+<summary><strong>1. V1 4-Primitive Scorecard: PVFT-TRAFFIC-FLOW-PRIMITIVES-01 (1 SURVIVED, 3 FALSIFIED)</strong></summary>
 
 | ID | Primitive (Upstream Physics) | Pre-Registered Kill Gate | Measured Result & Exact Failure Shape | Verdict |
 |---|---|---|---|---|
 | **T4** | **Braess Leave-One-Lane-Out (`LOLO`) Gate** (Braess 1968) | `100%` recall & `0%` FPR across 30 Wardrop networks + `5/5` on real Atlas GPU lanes | **`15/15` Wardrop Braess traps caught (`0/15` FPR)** + **`5/5` real attested Atlas lanes** (`Late_12_GDN`, `Mid_16L_DMA`, `Cold_Tile128_k1` flagged; `EARLY_12_GDN` & `DFlash-2` kept). Deterministic ablation collar, not a predictive heuristic. | **SURVIVED** |
-| **T1** | **LWR Shockwave Rearview Mirror** ($\hat{c}=\Delta q/\Delta\rho \le 0$, Lighthill–Whitham–Richards 1955) | `>=95%` of best fixed throughput AND `>=30%` p99 latency cut under shifting $\rho_c$ | **Cut p99 latency `-75.7%` (`21.63` vs `89.00` static util cap / `122.20` `fixed_8`) and jam fraction `75.0% -> 10.4%`**, but **failed `>=95%` throughput gate (`51.92` vs `56.88 = 91.3%`)** because memoryless 1-step probing continuously oscillates around $\rho_c$ (`101` backpressure flips). Needs a deadband/probe-cooldown before deployment as a Monkey Beaming / Parliamentarian sonar trigger. | **FALSIFIED** |
+| **T1** | **LWR Shockwave Rearview Mirror** ($\hat{c}=\Delta q/\Delta\rho \le 0$, Lighthill-Whitham-Richards 1955) | `>=95%` of best fixed throughput AND `>=30%` p99 latency cut under shifting $\rho_c$ | **Cut p99 latency `-75.7%` (`21.63` vs `89.00` static util cap / `122.20` `fixed_8`) and jam fraction `75.0% -> 10.4%`**, but **failed `>=95%` throughput gate (`51.92` vs `56.88 = 91.3%`)** because memoryless 1-step probing continuously oscillates around $\rho_c$ (`101` backpressure flips). Needs a deadband/probe-cooldown before deployment as a Monkey Beaming / Parliamentarian sonar trigger. | **FALSIFIED** |
 | **T2** | **Stern 1-in-12 String-Stability Damper** (Bando 1995 / Stern 2018) | `1` damped stage cuts accordion variance `>=50%` AND beats global all-12 clamping on step tracking | **Hard failure (`-15.1%` variance cut: `5.175` vs `6.099`, `max_amp = 5.0`; tracking MAE `2.314` vs global clamp `0.870`).** Unlike asphalt highways with physical no-passing conservation, 11 unconstrained software hops at $\alpha\tau = 1.36 \gg 0.5$ regenerate full-amplitude waves before returning to stage 6. | **FALSIFIED** |
-| **T3** | **Daganzo $O(N)$ Forward-Headway Anti-Bunching** (Newell–Potts 1964 / Daganzo 2009) | `>=+15%` over `i.i.d.` on BOTH multimodal `T3A` & real hypergraph `T3B` AND `>=90%` of $O(N^2)$ all-pairs | **T3A (65%-trap M81 rollouts):** crushed `i.i.d.` (`+61.5%` unique modes `8.82 vs 5.46`, `pass@16: 40.3% -> 77.3%`) at `4.2×` fewer comparisons, but hit **`86.4%` of $O(N^2)$ all-pairs** (`< 90%` gate; window `k=3` forgets earlier modes). **T3B (669-nogood batch-12):** beat `i.i.d.` (`22 vs 12.06 = +82.4%`) and hit `95.7%` of all-pairs (`23`) at `3.0×` fewer comparisons, yet **Static Hub Top-12 (`25`) beat both diversity methods** on hub-dominated CDCL probing. | **FALSIFIED** |
+| **T3** | **Daganzo $O(N)$ Forward-Headway Anti-Bunching** (Newell-Potts 1964 / Daganzo 2009) | `>=+15%` over `i.i.d.` on BOTH multimodal `T3A` & real hypergraph `T3B` AND `>=90%` of $O(N^2)$ all-pairs | **T3A (65%-trap M81 rollouts):** crushed `i.i.d.` (`+61.5%` unique modes `8.82 vs 5.46`, `pass@16: 40.3% -> 77.3%`) at `4.2×` fewer comparisons, but hit **`86.4%` of $O(N^2)$ all-pairs** (`< 90%` gate; window `k=3` forgets earlier modes). **T3B (669-nogood batch-12):** beat `i.i.d.` (`22 vs 12.06 = +82.4%`) and hit `95.7%` of all-pairs (`23`) at `3.0×` fewer comparisons, yet **Static Hub Top-12 (`25`) beat both diversity methods** on hub-dominated CDCL probing. | **FALSIFIED** |
 
 Full raw numbers are stored in `evidence/traffic_flow_primitives_results.json`:
 
@@ -85,7 +96,7 @@ Full raw numbers are stored in `evidence/traffic_flow_primitives_results.json`:
 </details>
 
 <details>
-<summary><strong>2. V2 Targeted Remakes — PVFT-TRAFFIC-REMAKE-V2-01 (2 SURVIVED · 1 FALSIFIED · 1 NO-PREFILL CONFIRMED)</strong></summary>
+<summary><strong>2. V2 Targeted Remakes: PVFT-TRAFFIC-REMAKE-V2-01 (2 SURVIVED, 1 FALSIFIED, 1 NO-PREFILL CONFIRMED)</strong></summary>
 
 | ID | Remake | Measured Result | Verdict |
 |---|---|---|---|
@@ -115,14 +126,14 @@ Full raw numbers are stored in `evidence/traffic_remake_v2_results.json`:
 
 **Repository files:**
 
-- `traffic_flow_primitives.py` — V1 falsification suite (`T1`–`T4`).
-- `traffic_remake_v2.py` — V2 targeted remake suite (`T1-V2`, `T2-V2`, `T3-V2`).
-- `tests/test_traffic_flow_primitives.py` — Unit tests and sealed-evidence parity checks.
-- `evidence/PREREGISTRATION.json` — Pre-registration record with 12 corpus SHA-256 source pins.
-- `evidence/traffic_flow_primitives_results.json` — Sealed V1 scorecard and raw metrics.
-- `evidence/traffic_remake_v2_results.json` — Sealed V2 scorecard and raw metrics.
-- `pyproject.toml`, `requirements.txt`, `.gitignore` — Packaging and reproducibility metadata.
-- `SHA256SUMS.txt` — SHA-256 manifest covering all tracked non-`.git` files.
-- `LICENSE` — `LicenseRef-MITNC-1.0`.
+- `traffic_flow_primitives.py`: V1 falsification suite (`T1` to `T4`).
+- `traffic_remake_v2.py`: V2 targeted remake suite (`T1-V2`, `T2-V2`, `T3-V2`).
+- `tests/test_traffic_flow_primitives.py`: Unit tests and sealed-evidence parity checks.
+- `evidence/PREREGISTRATION.json`: Pre-registration record with 12 corpus SHA-256 source pins.
+- `evidence/traffic_flow_primitives_results.json`: Sealed V1 scorecard and raw metrics.
+- `evidence/traffic_remake_v2_results.json`: Sealed V2 scorecard and raw metrics.
+- `pyproject.toml`, `requirements.txt`, `.gitignore`: Packaging and reproducibility metadata.
+- `SHA256SUMS.txt`: SHA-256 manifest covering all `11` verified files (`12` tracked total including `SHA256SUMS.txt`).
+- `LICENSE`: `LicenseRef-MITNC-1.0`.
 
 </details>
